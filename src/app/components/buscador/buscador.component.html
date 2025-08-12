@@ -1,0 +1,58 @@
+<div class="buscador-container">
+  <h2>Buscar Habitaciones Disponibles</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="buscar()">
+    <div class="form-group">
+      <label>Ciudad:</label>
+      <select formControlName="ciudad" required>
+        @for (ciudad of ciudades; track ciudad) {
+          <option [value]="ciudad">{{ ciudad }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de Inicio:</label>
+      <input type="date" formControlName="fecha_inicio" required />
+    </div>
+
+    <div class="form-group">
+      <label>Fecha de Fin:</label>
+      <input type="date" formControlName="fecha_fin" required />
+    </div>
+
+    <div class="form-group">
+      <label>Número de Personas:</label>
+      <input type="number" formControlName="personas" min="1" max="8" required />
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Habitación (opcional):</label>
+      <select formControlName="tipo_habitacion">
+        <option value="">Cualquiera</option>
+        @for (tipo of tipos; track tipo) {
+          @if (tipo) {
+            <option [value]="tipo">{{ tipo | titlecase }}</option>
+          }
+        }
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="formulario.invalid">Buscar Disponibilidad</button>
+  </form>
+
+  @if (resultados.length > 0) {
+    <div class="resultados">
+      <h3>Habitaciones Disponibles</h3>
+      @for (r of resultados; track $index) {
+        <div class="resultado-item">
+          <strong>{{ r.tipo_habitacion | titlecase }}</strong> en {{ r.ciudad }}<br>
+          <small>Disponibles: {{ r.habitaciones_disponibles }}</small><br>
+          <strong>Tarifa por persona:</strong> ${{ r.tarifa_por_persona | number:'1.2-2' }}<br>
+          <strong>Total:</strong> ${{ r.tarifa_total | number:'1.2-2' }}
+          <hr>
+        </div>
+      }
+    </div>
+  }
+</div>
